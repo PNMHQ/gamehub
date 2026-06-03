@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hub Permainan Edutainment AZ Digital</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #4a3aff;
+            --primary-light: #eceaff;
+            --secondary: #ff3b93;
+            --accent: #ffb703;
+            --success: #2ec4b6;
+            --dark: #2b2d42;
+            --light: #f8f9fa;
+            --gold: #cca43b;
+            --navy: #1a2a5c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f0f4ff 0%, #d9e2ff 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, .btn-primary, .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* Top Navigation Header */
+        header {
+            background-color: white;
+            padding: 12px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        @media (min-width: 768px) {
+            .logo {
+                font-size: 1.6rem;
+                gap: 12px;
+            }
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .user-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        @media (min-width: 768px) {
+            .user-badge {
+                padding: 8px 16px;
+                font-size: 1rem;
+                gap: 8px;
+            }
+        }
+
+        /* Container & Screens */
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 16px;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Cards & Buttons */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 4px solid white;
+            transition: all 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .card {
+                padding: 40px;
+            }
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            min-height: 48px;
+            text-decoration: none;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #3121db 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 15px rgba(74, 58, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #d81b70 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 15px rgba(255, 59, 147, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, #1ea598 100%);
+            color: white;
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent) 0%, #e09e00 100%);
+            color: var(--dark);
+        }
+
+        /* Notification Toast Container */
+        #notification-box {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--dark);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+            opacity: 0;
+            text-align: center;
+            max-width: 90%;
+        }
+
+        #notification-box.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* --- 1. LOGIN SCREEN --- */
+        #screen-login {
+            max-width: 500px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .welcome-avatar {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        .input-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 3px solid #e0e0e0;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(74, 58, 255, 0.15);
+        }
+
+        /* --- 2. HUB DASHBOARD --- */
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .dashboard-header h1 {
+                font-size: 2.6rem;
+            }
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin: 30px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px dashed var(--primary-light);
+            padding-bottom: 8px;
+        }
+
+        /* Game Grid Layout */
+        .grid-games {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid transparent;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 220px;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+        }
+
+        .gc-matematik::before { background: #ff595e; }
+        .gc-jawi::before { background: #ffca3a; }
+        .gc-sains::before { background: #8ac926; }
+        .gc-english::before { background: #1982c4; }
+        .gc-iqra::before { background: #6a4c93; }
+        .gc-teknologi::before { background: #4267b2; }
+        .gc-sejarah::before { background: #d68c45; }
+        .gc-farduanin::before { background: #2ec4b6; }
+        .gc-seni::before { background: #ff9244; }
+        .gc-ar::before { background: var(--secondary); }
+
+        .game-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+            border-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .game-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 10px;
+            transition: transform 0.3s;
+        }
+
+        .game-card:hover .game-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .game-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+
+        .game-card p {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .completion-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            background: #eceaff;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-weight: bold;
+            align-self: center;
+        }
+
+        /* --- LEVEL SELECTION SCREEN --- */
+        #screen-level-select {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .level-options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .level-select-btn {
+            background: white;
+            border: 3px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .level-select-btn:hover {
+            border-color: var(--primary);
+            background: #fbfbfe;
+            transform: translateY(-2px);
+        }
+
+        .level-title-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .level-num-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.4rem;
+        }
+
+        .level-info h4 {
+            font-size: 1.15rem;
+            color: var(--dark);
+        }
+
+        .level-info p {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .level-status-badge {
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .level-status-badge.unlocked {
+            background: #e2f9f5;
+            color: var(--success);
+        }
+
+        .level-status-badge.locked {
+            background: #f1f3f5;
+            color: #666;
+        }
+
+        /* --- 3. GAMEPLAY SCREEN --- */
+        #screen-gameplay {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .game-header {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 600px) {
+            .game-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .game-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-level {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .badge-score {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .progress-bar-container {
+            background: #e0e0e0;
+            border-radius: 50px;
+            height: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .question-box {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        @media (min-width: 768px) {
+            .question-text {
+                font-size: 1.6rem;
+            }
+        }
+
+        .question-arabic {
+            font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+            font-size: 2.2rem;
+            direction: rtl;
+            line-height: 1.8;
+            margin: 15px 0;
+            color: #1b4332;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 16px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            min-height: 54px;
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #fbfbfe;
+            transform: translateY(-2px);
+        }
+
+        .option-btn.correct {
+            background: #e2f9f5;
+            border-color: var(--success);
+            color: #0b6a5d;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--success);
+            color: white;
+        }
+
+        .option-btn.wrong {
+            background: #ffe9f3;
+            border-color: var(--secondary);
+            color: #8c003e;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .feedback-message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            min-height: 25px;
+        }
+
+        /* --- 4. GAME OVER & SUMMARY --- */
+        #screen-summary {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .trophy-illustration {
+            font-size: 4rem;
+            color: var(--accent);
+            animation: spinTrophy 1.5s ease-out;
+        }
+
+        @keyframes spinTrophy {
+            0% { transform: scale(0) rotate(-45deg); }
+            70% { transform: scale(1.1) rotate(10deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        .summary-score-box {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        /* --- 5. AR SIMULATOR SCREENS --- */
+        .ar-viewport-container {
+            position: relative;
+            background: #000;
+            width: 100%;
+            height: 400px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (min-width: 768px) {
+            .ar-viewport-container {
+                height: 500px;
+            }
+        }
+
+        .ar-camera-view {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+            z-index: 1;
+        }
+
+        .ar-graphics-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .ar-scanner-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(180deg, transparent, var(--secondary));
+            box-shadow: 0 0 15px var(--secondary);
+            animation: arScan 4s linear infinite;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        @keyframes arScan {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+
+        .ar-instructions {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 50px;
+            z-index: 4;
+            font-size: 0.8rem;
+            text-align: center;
+            max-width: 90%;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        .ar-planet-system {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .ar-sun {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #fff700 0%, #ff8c00 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px #ffb700;
+            z-index: 2;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        @media (min-width: 768px) {
+            .ar-sun {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        .ar-orbit {
+            position: absolute;
+            border: 1px dashed rgba(255,255,255,0.25);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: rotateOrbit linear infinite;
+        }
+
+        @keyframes rotateOrbit {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .ar-planet {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .ar-planet:hover {
+            transform: scale(1.3);
+            box-shadow: 0 0 12px rgba(255,255,255,0.8);
+        }
+
+        .ar-info-panel {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 16px;
+            border-radius: 20px;
+            width: 280px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 3px solid var(--primary);
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            z-index: 5;
+            animation: slideInRight 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: none;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* --- 6. CERTIFICATE VIEW SCREEN --- */
+        #screen-certificate {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .certificate-canvas-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            padding: 16px;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        #cert-canvas {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+
+        .ar-trans-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            padding: 15px;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 600px) {
+            .ar-trans-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+                padding: 20px;
+            }
+        }
+
+        .trans-card {
+            background: rgba(255,255,255,0.12);
+            border: 2px solid rgba(255,255,255,0.25);
+            border-radius: 20px;
+            padding: 12px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .trans-card {
+                flex-direction: column;
+                padding: 20px;
+                gap: 5px;
+            }
+        }
+
+        .trans-card:hover {
+            transform: scale(1.03);
+            background: rgba(255,255,255,0.25);
+            border-color: white;
+        }
+
+        .trans-card i {
+            font-size: 2rem;
+            display: block;
+        }
+
+        @media (min-width: 600px) {
+            .trans-card i {
+                font-size: 3rem;
+                margin-bottom: 8px;
+            }
+        }
+
+        .scan-animation {
+            width: 80px;
+            height: 80px;
+            border: 4px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--accent);
+            position: relative;
+            margin: 0 auto 15px;
+        }
+
+        .scan-animation::after {
+            content: '';
+            position: absolute;
+            width: 95px;
+            height: 95px;
+            border: 2px dashed var(--accent);
+            border-radius: 50%;
+            animation: spin 6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .sound-toggle {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            min-width: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header App -->
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>AZ Digital Edutainment</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="sound-toggle" onclick="toggleMute()" title="Pasang/Senyap Bunyi">
+                <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+            </button>
+            <div class="user-badge" id="user-display" style="display:none;">
+                <i class="fa-solid fa-user-astronaut"></i> <span id="user-display-name">-</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- =================== 1. LOGIN SCREEN =================== -->
+        <div id="screen-login" class="screen active card">
+            <div class="welcome-avatar">
+                <i class="fa-solid fa-rocket"></i>
+            </div>
+            <h2>Selamat Datang!</h2>
+            <p style="color: #666; margin-top: 5px; font-size: 0.9rem;">Sila masukkan nama penuh anda untuk memulakan cabaran dan melayakkan diri mendapatkan Sijil Penghargaan.</p>
+            
+            <div class="input-group">
+                <label for="fullname">Nama Penuh Murid:</label>
+                <input type="text" id="fullname" placeholder="Contoh: MUHAMMAD HAZIQ BIN AZMI" required>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%;" onclick="registerUser()">
+                <i class="fa-solid fa-play"></i> Mulakan Permainan
+            </button>
+        </div>
+
+        <!-- =================== 2. DASHBOARD SCREEN =================== -->
+        <div id="screen-dashboard" class="screen">
+            <div class="dashboard-header">
+                <h1>Dunia Belajar & Bermain</h1>
+                <p style="color: #666; font-size: 1rem;">Pilih permainan akademik, jawab kesemua 10 soalan dengan betul pada level pilihan untuk memenangi sijil!</p>
+            </div>
+
+            <!-- Cabang Akademik (9 Permainan) -->
+            <h2 class="section-title">
+                <i class="fa-solid fa-gamepad" style="color: var(--secondary)"></i> Permainan Edu-Akademik
+            </h2>
+            <div class="grid-games">
+                <!-- Matematik -->
+                <div class="game-card gc-matematik" onclick="selectSubjectLevels('matematik')">
+                    <div class="game-icon" style="color: #ff595e;"><i class="fa-solid fa-calculator"></i></div>
+                    <h3>Matematik Genius</h3>
+                    <p>Cabaran pengiraan tambah, tolak, darab & bahagi.</p>
+                    <span class="completion-badge" id="badge-matematik">Terbuka</span>
+                </div>
+
+                <!-- Jawi -->
+                <div class="game-card gc-jawi" onclick="selectSubjectLevels('jawi')">
+                    <div class="game-icon" style="color: #ffca3a;"><i class="fa-solid fa-pen-fancy"></i></div>
+                    <h3>Pintar Jawi</h3>
+                    <p>Mengenal huruf, mengeja, dan memadankan Jawi.</p>
+                    <span class="completion-badge" id="badge-jawi">Terbuka</span>
+                </div>
+
+                <!-- Sains -->
+                <div class="game-card gc-sains" onclick="selectSubjectLevels('sains')">
+                    <div class="game-icon" style="color: #8ac926;"><i class="fa-solid fa-flask"></i></div>
+                    <h3>Sains Angkasa</h3>
+                    <p>Fakta menarik haiwan, tumbuhan, fizikal & angkasa.</p>
+                    <span class="completion-badge" id="badge-sains">Terbuka</span>
+                </div>
+
+                <!-- Bahasa Inggeris -->
+                <div class="game-card gc-english" onclick="selectSubjectLevels('english')">
+                    <div class="game-icon" style="color: #1982c4;"><i class="fa-solid fa-book-open"></i></div>
+                    <h3>English Quest</h3>
+                    <p>Vocabulary, spelling and basic grammar quest.</p>
+                    <span class="completion-badge" id="badge-english">Terbuka</span>
+                </div>
+
+                <!-- Iqra' -->
+                <div class="game-card gc-iqra" onclick="selectSubjectLevels('iqra')">
+                    <div class="game-icon" style="color: #6a4c93;"><i class="fa-solid fa-star-and-crescent"></i></div>
+                    <h3>Pintar Iqra'</h3>
+                    <p>Mengenal huruf Hijaiyah, makhraj, baris & tajwid.</p>
+                    <span class="completion-badge" id="badge-iqra">Terbuka</span>
+                </div>
+
+                <!-- Teknologi -->
+                <div class="game-card gc-teknologi" onclick="selectSubjectLevels('teknologi')">
+                    <div class="game-icon" style="color: #4267b2;"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Hero Teknologi</h3>
+                    <p>Mengenal fungsi komputer, robotik, dan internet cerdik.</p>
+                    <span class="completion-badge" id="badge-teknologi">Terbuka</span>
+                </div>
+
+                <!-- Sejarah -->
+                <div class="game-card gc-sejarah" onclick="selectSubjectLevels('sejarah')">
+                    <div class="game-icon" style="color: #d68c45;"><i class="fa-solid fa-landmark"></i></div>
+                    <h3>Sejarah Kita</h3>
+                    <p>Tokoh perjuangan, tanah air, dan kemerdekaan.</p>
+                    <span class="completion-badge" id="badge-sejarah">Terbuka</span>
+                </div>
+
+                <!-- Fardu Ain -->
+                <div class="game-card gc-farduanin" onclick="selectSubjectLevels('farduanin')">
+                    <div class="game-icon" style="color: #2ec4b6;"><i class="fa-solid fa-mosque"></i></div>
+                    <h3>Fardu Ain</h3>
+                    <p>Wuduk sempurna, rukun Islam, iman & adab soleh.</p>
+                    <span class="completion-badge" id="badge-farduanin">Terbuka</span>
+                </div>
+
+                <!-- Seni -->
+                <div class="game-card gc-seni" onclick="selectSubjectLevels('seni')">
+                    <div class="game-icon" style="color: #ff9244;"><i class="fa-solid fa-palette"></i></div>
+                    <h3>Dunia Seni</h3>
+                    <p>Rona warna asas, bentuk harmoni & kraf warisan.</p>
+                    <span class="completion-badge" id="badge-seni">Terbuka</span>
+                </div>
+            </div>
+
+            <!-- Cabang Ekstra Realiti Terimbuh (AR) -->
+            <h2 class="section-title">
+                <i class="fa-solid fa-vr-cardboard" style="color: var(--accent)"></i> Eksplorasi AR Maya
+            </h2>
+            <div class="grid-games">
+                <!-- AR Alam Suria -->
+                <div class="game-card gc-ar" onclick="startAR('suria')">
+                    <div class="game-icon" style="color: #ffbe0b;"><i class="fa-solid fa-circle-nodes"></i></div>
+                    <h3>AR Alam Suria</h3>
+                    <p>Scan & lihat planet melayang secara 3D Realiti Terimbuh.</p>
+                    <span class="completion-badge" style="background:#fff3cd; color:#856404;">Sedia Di-Scan</span>
+                </div>
+
+                <!-- AR Pengangkutan Awam -->
+                <div class="game-card gc-ar" onclick="startAR('pengangkutan')">
+                    <div class="game-icon" style="color: #ff006e;"><i class="fa-solid fa-bus"></i></div>
+                    <h3>AR Pengangkutan Awam</h3>
+                    <p>Temukan MRT, Bas, dan Feri terapung secara interaktif.</p>
+                    <span class="completion-badge" style="background:#fff3cd; color:#856404;">Sedia Di-Scan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== LEVEL SELECT SCREEN =================== -->
+        <div id="screen-level-select" class="screen card">
+            <div class="game-header">
+                <button class="btn btn-accent" style="padding: 6px 14px; min-height: 40px;" onclick="goBackToDashboard()">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali
+                </button>
+                <h2 id="lvl-select-subject-title" style="color: var(--primary);">Nama Subjek</h2>
+            </div>
+            
+            <p style="color: #666; margin-top: 8px;">Pilih level anda. Setiap level mengandungi 10 soalan. Anda wajib menjawab 10/10 betul sepenuhnya untuk layak memenangi Sijil Penghargaan.</p>
+
+            <div class="level-options-container">
+                <!-- Level 1 Button -->
+                <div class="level-select-btn" onclick="startSubjectLevel(1)">
+                    <div class="level-title-group">
+                        <div class="level-num-icon">1</div>
+                        <div class="level-info">
+                            <h4>Level 1 (Asas)</h4>
+                            <p>10 Soalan Tahap Permulaan</p>
+                        </div>
+                    </div>
+                    <span class="level-status-badge locked" id="badge-sub-l1">Belum Selesai</span>
+                </div>
+
+                <!-- Level 2 Button -->
+                <div class="level-select-btn" onclick="startSubjectLevel(2)">
+                    <div class="level-title-group">
+                        <div class="level-num-icon" style="background-color: #ffe9f3; color: var(--secondary);">2</div>
+                        <div class="level-info">
+                            <h4>Level 2 (Sederhana)</h4>
+                            <p>10 Soalan Tahap Menengah</p>
+                        </div>
+                    </div>
+                    <span class="level-status-badge locked" id="badge-sub-l2">Belum Selesai</span>
+                </div>
+
+                <!-- Level 3 Button -->
+                <div class="level-select-btn" onclick="startSubjectLevel(3)">
+                    <div class="level-title-group">
+                        <div class="level-num-icon" style="background-color: #fff3cd; color: var(--accent);">3</div>
+                        <div class="level-info">
+                            <h4>Level 3 (Maju)</h4>
+                            <p>10 Soalan Tahap Genius</p>
+                        </div>
+                    </div>
+                    <span class="level-status-badge locked" id="badge-sub-l3">Belum Selesai</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== 3. GAMEPLAY SCREEN =================== -->
+        <div id="screen-gameplay" class="screen card">
+            <div class="game-header">
+                <button class="btn btn-accent" style="padding: 6px 14px; min-height: 40px;" onclick="exitToLevelSelect()">
+                    <i class="fa-solid fa-arrow-left"></i> Menu Level
+                </button>
+                <div class="game-meta">
+                    <span id="game-subject-title" class="btn-primary" style="padding: 6px 14px; border-radius:50px; font-weight:bold; font-size:0.85rem;">Subjek</span>
+                    <span id="level-badge" class="badge-level">Level 1</span>
+                    <span id="score-badge" class="badge-score">Markah: 0/10</span>
+                </div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div id="progress-fill" class="progress-bar-fill"></div>
+            </div>
+
+            <div class="question-box">
+                <div id="q-text" class="question-text">Sila bersedia...</div>
+                <div id="q-arabic" class="question-arabic" style="display:none;"></div>
+            </div>
+
+            <div class="options-grid" id="options-container">
+                <!-- Dinamik butang pilihan jawapan di sini -->
+            </div>
+
+            <div class="feedback-message" id="feedback"></div>
+        </div>
+
+        <!-- =================== 4. GAME OVER SUMMARY SCREEN =================== -->
+        <div id="screen-summary" class="screen card">
+            <div id="summary-trophy" class="trophy-illustration">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 id="summary-title" style="margin-top: 15px; color: var(--primary);">Keputusan Anda</h2>
+            <p id="summary-msg" style="color:#666; margin-top: 5px; font-size:0.95rem;">Langkah yang hebat!</p>
+            
+            <div class="summary-score-box">
+                <span id="summary-score">0</span> / 10
+            </div>
+
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap: wrap; margin-top:30px;" id="summary-actions">
+                <!-- Dijana Dinamik berasaskan kelayakan Markah Penuh 10/10 -->
+            </div>
+        </div>
+
+        <!-- =================== 5. AR SCREEN (SIMULATION & INTERACTION) =================== -->
+        <div id="screen-ar" class="screen">
+            <div class="dashboard-header" style="margin-bottom: 20px;">
+                <h1 id="ar-title">Eksplorasi Realiti Terimbuh (AR)</h1>
+                <p style="font-size: 0.9rem;">Klik 'Mula Kamera' untuk mengaktifkan lapisan AR, kemudian pilih mana-mana objek untuk imbasan.</p>
+            </div>
+
+            <div style="display:flex; gap: 12px; justify-content:space-between; margin-bottom: 12px; flex-wrap: wrap;">
+                <button class="btn btn-accent" style="min-height:40px; padding:6px 14px;" onclick="goBackToDashboard()">
+                    <i class="fa-solid fa-arrow-left"></i> Hub Utama
+                </button>
+                <button class="btn btn-success" style="min-height:40px; padding:6px 14px;" onclick="toggleArCamera()">
+                    <i class="fa-solid fa-camera"></i> <span id="camera-btn-text">Mula Kamera</span>
+                </button>
+            </div>
+
+            <div class="ar-viewport-container">
+                <div class="ar-instructions" id="ar-instruction-bar">Mencari ruang rata... Klik planet/kenderaan untuk mengimbas!</div>
+                
+                <!-- Elemen Video Kamera Sebenar -->
+                <video id="ar-video" class="ar-camera-view" autoplay playsinline muted></video>
+                
+                <div class="ar-scanner-line"></div>
+                
+                <!-- Grafik Interaktif (Layer Depan) -->
+                <div class="ar-graphics-layer" id="ar-layer">
+                    <!-- Kandungan AR Alam Suria / Pengangkutan Awam -->
+                </div>
+
+                <!-- Info Panel Paparan Hasil Scan AR -->
+                <div class="ar-info-panel" id="ar-info-box">
+                    <h3 id="ar-info-title" style="color:var(--primary); margin-bottom:6px; font-size:1.1rem;">Nama Objek</h3>
+                    <div id="ar-info-desc" style="font-size:0.85rem; line-height:1.4; color:#333; margin-bottom:10px;">Sila pilih objek untuk menganalisis.</div>
+                    <button class="btn btn-success" style="padding: 4px 10px; font-size:0.8rem; min-height:32px;" onclick="hideArInfo()">Tutup</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== 6. CERTIFICATE VIEW SCREEN =================== -->
+        <div id="screen-certificate" class="screen">
+            <div class="dashboard-header">
+                <h1>Tontonan Sijil Penghargaan</h1>
+                <p style="color:#666; font-size:0.95rem;">Sijil anda telah dijana dengan selamat oleh AZ Digital! Klik butang di bawah untuk memuat turun ke peranti anda.</p>
+            </div>
+
+            <div class="certificate-canvas-container">
+                <canvas id="cert-canvas" width="800" height="565"></canvas>
+            </div>
+
+            <div style="text-align: center; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom: 40px;">
+                <button class="btn btn-accent" onclick="exitToLevelSelect()">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Level
+                </button>
+                <button class="btn btn-success" id="btn-download-cert">
+                    <i class="fa-solid fa-download"></i> Muat Turun Sijil (PNG)
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Notification Toast Element -->
+    <div id="notification-box">
+        <i class="fa-solid fa-info-circle"></i>
+        <span id="notification-text">Mesej Notifikasi</span>
+    </div>
+
+    <!-- Web Audio API Synthesizer & Logic JavaScript -->
+    <script>
+        // --- 1. USER STATE & PROGRESS MANAGEMENT ---
+        let currentUsername = "";
+        let completedSubjects = {}; // format: {matematik_l1: true, matematik_l2: false}
+        let currentSubject = "";
+        let currentLevel = 1;
+        let currentQuestionIdx = 0;
+        let currentScore = 0;
+        let isAudioMuted = false;
+
+        // --- 2. CUSTOM NOTIFICATION TOAST ---
+        function showNotification(message, iconClass = "fa-circle-info") {
+            const toast = document.getElementById('notification-box');
+            const text = document.getElementById('notification-text');
+            const icon = toast.querySelector('i');
+            
+            icon.className = `fa-solid ${iconClass}`;
+            text.textContent = message;
+            
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // --- 3. AUDIO SYNTHESIZER (Web Audio API) ---
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+        
+        function playTone(freq, type, duration) {
+            if (isAudioMuted) return;
+            initAudio();
+            if (!audioCtx) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+                
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) {
+                console.log("Audio play error", e);
+            }
+        }
+
+        function playSoundSuccess() {
+            playTone(523.25, 'sine', 0.1); // C5
+            setTimeout(() => playTone(659.25, 'sine', 0.1), 100); // E5
+            setTimeout(() => playTone(783.99, 'sine', 0.15), 200); // G5
+            setTimeout(() => playTone(1046.50, 'sine', 0.25), 300); // C6
+        }
+
+        function playSoundFail() {
+            playTone(220.00, 'triangle', 0.15); // A3
+            setTimeout(() => playTone(196.00, 'triangle', 0.3), 150); // G3
+        }
+
+        function playSoundVictory() {
+            let times = [0, 150, 300, 450, 600, 750];
+            let freqs = [523.25, 523.25, 523.25, 523.25, 659.25, 783.99];
+            times.forEach((t, idx) => {
+                setTimeout(() => playTone(freqs[idx], 'square', 0.15), t);
+            });
+            setTimeout(() => playTone(1046.50, 'sine', 0.5), 900);
+        }
+
+        function toggleMute() {
+            isAudioMuted = !isAudioMuted;
+            const icon = document.getElementById('sound-icon');
+            if (isAudioMuted) {
+                icon.className = 'fa-solid fa-volume-xmark';
+                icon.style.color = 'var(--secondary)';
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                icon.style.color = 'var(--primary)';
+            }
+        }
+
+        // --- 4. DATABASE SOALAN PERMAINAN (10 SOALAN BAGI SETIAP LEVEL) ---
+        // 9 subjek x 3 level x 10 soalan = 270 soalan pendidikan lengkap
+        const questionsDatabase = {
+            matematik: {
+                l1: [
+                    { q: "Berapakah 5 tambah 3?", o: ["7", "8", "9", "6"], a: 1 },
+                    { q: "Isikan tempat kosong: 10, 8, 6, [ ? ], 2", o: ["3", "4", "5", "7"], a: 1 },
+                    { q: "Berapakah 12 tambah 7?", o: ["17", "18", "19", "20"], a: 2 },
+                    { q: "Berapakah baki bagi 15 tolak 4?", o: ["10", "11", "12", "13"], a: 1 },
+                    { q: "Ali ada 3 biji epal. Ibu beri 6 biji epal lagi. Berapa jumlah epal Ali?", o: ["8 biji", "9 biji", "10 biji", "11 biji"], a: 1 },
+                    { q: "Berapakah hasil tambah 8 + 8?", o: ["14", "15", "16", "18"], a: 2 },
+                    { q: "Antara nombor berikut, manakah nilai yang paling kecil?", o: ["15", "9", "21", "12"], a: 1 },
+                    { q: "Kira jumlah kaki bagi 3 ekor kucing:", o: ["6 kaki", "8 kaki", "12 kaki", "10 kaki"], a: 2 },
+                    { q: "Berapakah baki jika 20 tolak 10?", o: ["5", "10", "15", "20"], a: 1 },
+                    { q: "Nombor manakah yang datang selepas 29?", o: ["28", "30", "31", "40"], a: 1 }
+                ],
+                l2: [
+                    { q: "Berapakah hasil darab 6 x 3?", o: ["15", "16", "18", "21"], a: 2 },
+                    { q: "Berapakah baki jika 50 tolak 25?", o: ["15", "25", "35", "45"], a: 1 },
+                    { q: "Cari nilai X dalam persamaan: X + 15 = 40", o: ["20", "25", "30", "35"], a: 1 },
+                    { q: "Berapakah separuh daripada nombor 80?", o: ["30", "40", "50", "60"], a: 1 },
+                    { q: "Berapakah hasil darab 5 x 7?", o: ["30", "35", "40", "45"], a: 1 },
+                    { q: "Sebuah bas membawa 22 penumpang. Di hentian pertama, 5 orang turun. Berapakah baki penumpang?", o: ["15", "17", "18", "19"], a: 1 },
+                    { q: "Kira hasil tambah 45 + 35:", o: ["75", "80", "85", "90"], a: 1 },
+                    { q: "Jika 4 biji kek berharga RM12, berapakah harga bagi sebiji kek?", o: ["RM2", "RM3", "RM4", "RM5"], a: 1 },
+                    { q: "Berapakah hasil bahagi 30 dengan 5?", o: ["5", "6", "7", "8"], a: 1 },
+                    { q: "Nombor manakah yang merupakan nombor ganjil?", o: ["12", "24", "37", "48"], a: 2 }
+                ],
+                l3: [
+                    { q: "Bahagikan 72 dengan 8. Apakah jawapannya?", o: ["7", "8", "9", "12"], a: 2 },
+                    { q: "Sarah membeli 3 kotak pensel. Setiap kotak mengandungi 12 batang pensel. Dia memberikan 10 batang kepada adiknya. Berapakah baki pensel Sarah?", o: ["20 batang", "26 batang", "30 batang", "36 batang"], a: 1 },
+                    { q: "Apakah nilai digit bagi angka 5 dalam nombor 7,542?", o: ["5", "50", "500", "5000"], a: 2 },
+                    { q: "Selesaikan: (12 x 3) + 14", o: ["45", "50", "55", "60"], a: 1 },
+                    { q: "Berapakah baki 1,000 ditolak dengan 450?", o: ["500", "550", "600", "650"], a: 1 },
+                    { q: "Sebuah tangki air mengandungi 250 liter air. 120 liter telah digunakan untuk menyiram pokok. Berapakah baki air?", o: ["110 liter", "120 liter", "130 liter", "140 liter"], a: 2 },
+                    { q: "Cari purata bagi nombor 10, 20, dan 30:", o: ["15", "20", "25", "30"], a: 1 },
+                    { q: "Kira peratusan bagi 20 markah daripada 50 markah penuh:", o: ["20%", "40%", "50%", "60%"], a: 1 },
+                    { q: "Tukarkan 2.5 jam kepada minit:", o: ["120 minit", "140 minit", "150 minit", "160 minit"], a: 2 },
+                    { q: "Sebuah segi empat tepat mempunyai panjang 8cm dan lebar 5cm. Berapakah luasnya?", o: ["13 cm²", "32 cm²", "40 cm²", "26 cm²"], a: 2 }
+                ]
+            },
+            jawi: {
+                l1: [
+                    { q: "Apakah huruf jawi pertama bagi perkataan 'Ayam' (ايم)?", o: ["ب", "ت", "ا", "ج"], a: 2 },
+                    { q: "Pilih perkataan Jawi bagi 'Buku':", o: ["بوكو", "باکو", "بيکو", "بورو"], a: 0 },
+                    { q: "Huruf 'ت' (ta) jika disambung dengan 'و' (wau) menjadi bunyi apa?", o: ["Ti", "Tu", "Ta", "Te"], a: 1 },
+                    { q: "Apakah huruf yang mempunyai satu titik di atas?", o: ["ج", "ن", "ب", "ت"], a: 1 },
+                    { q: "Huruf 'ب' (ba) disambung dengan 'ي' (ya) berbunyi:", o: ["Bu", "Ba", "Bi", "Be"], a: 2 },
+                    { q: "Huruf 'ر' (ra) boleh disambung dengan huruf selepasnya?", o: ["Boleh", "Tidak Boleh", "Boleh pada keadaan tertentu", "Semua salah"], a: 1 },
+                    { q: "Manakah perkataan Jawi bagi 'Mata'?", o: ["ماتا", "ميتو", "موتو", "ماتي"], a: 0 },
+                    { q: "Apakah padanan huruf jawi untuk huruf rumi 'K'?", o: ["ک", "ب", "د", "م"], a: 0 },
+                    { q: "Sebutkan huruf yang tidak mempunyai sebarang titik:", o: ["ج", "س", "ش", "ب"], a: 1 },
+                    { q: "Huruf Jawi 'چ' mewakili bunyi rumi:", o: ["C", "B", "T", "G"], a: 0 }
+                ],
+                l2: [
+                    { q: "Apakah ejaan Jawi yang betul bagi perkataan 'Satu'?", o: ["ساتو", "سيتو", "سوتو", "سواتو"], a: 0 },
+                    { q: "Antara berikut, huruf manakah yang BOLEH bersambung selepasnya?", o: ["ا (alif)", "د (dal)", "ر (ra)", "ب (ba)"], a: 3 },
+                    { q: "Eja perkataan 'Roti' dalam tulisan Jawi:", o: ["روتي", "راتي", "روتو", "ريتي"], a: 0 },
+                    { q: "Padankan perkataan 'Sekolah' dalam ejaan Jawi yang betul:", o: ["سکوله", "ساکوله", "سیکوله", "سوکوله"], a: 0 },
+                    { q: "Ejaan Jawi bagi 'Nasi' ialah:", o: ["ناسي", "نيسو", "ناسو", "نيسي"], a: 0 },
+                    { q: "Bagaimanakah mengeja 'Kasut' dalam Jawi?", o: ["كاسوت", "كاسيت", "كوسوت", "كسوت"], a: 0 },
+                    { q: "Apakah padanan huruf 'G' dalam Jawi?", o: ["ݢ", "ڤ", "ڠ", "چ"], a: 0 },
+                    { q: "Suku kata 'Ba' (با) + 'Ju' (جو) membentuk perkataan:", o: ["باجو", "باجي", "باجوڠ", "بوجو"], a: 0 },
+                    { q: "Pilih ejaan Jawi bagi 'Meja':", o: ["ميجا", "ماجا", "موجا", "ميجو"], a: 0 },
+                    { q: "Huruf 'ف' mewakili padanan bunyi rumi:", o: ["P", "F", "V", "K"], a: 1 }
+                ],
+                l3: [
+                    { q: "Ejaan Jawi bagi 'Malaysia' yang betul ialah:", o: ["مليسيا", "مالايسيا", "مليسا", "مlaيسيا"], a: 1 },
+                    { q: "Apakah huruf Jawi tunggal yang melambangkan bunyi 'NG'?", o: ["ڠ", "چ", "ݢ", "ڤ"], a: 0 },
+                    { q: "Bagaimanakah mengeja 'Bintang' dalam tulisan Jawi?", o: ["بينتڠ", "بينتڠݢ", "بينتڠغ", "بينtaڠ"], a: 0 },
+                    { q: "Apakah ejaan Jawi yang tepat bagi perkataan 'Komputer'?", o: ["كومڤوتر", "كومڤيتر", "كومڤوتير", "كومڤوترݢ"], a: 0 },
+                    { q: "Pilih ejaan Jawi yang betul untuk 'Tinggi':", o: ["تيڠݢي", "تيڠي", "تيڠݢو", "تيڠݢيڠ"], a: 0 },
+                    { q: "Perkataan 'بندرا' dibaca sebagai:", o: ["Bendera", "Bandar", "Bendir", "Banting"], a: 0 },
+                    { q: "Huruf 'ڽ' (Nya) apabila bersambung di permulaan perkataan ditulis seperti:", o: ["نيـ", "يـ", "پـ", "ڽـ"], a: 2 },
+                    { q: "Eja perkataan 'Pahlawan' dalam Jawi:", o: ["ڤهلاوان", "ڤهلوون", "ڤلاوان", "ڤهلاون"], a: 0 },
+                    { q: "Apakah ejaan Jawi bagi 'Sejarah'?", o: ["سجاره", "سيجاره", "ساجاره", "سوچاره"], a: 0 },
+                    { q: "Ejaan Jawi bagi kata pinjaman rumi 'Bas' ialah:", o: ["بس", "باس", "بوس", "بيس"], a: 0 }
+                ]
+            },
+            sains: {
+                l1: [
+                    { q: "Antara berikut, haiwan manakah yang melahirkan anak?", o: ["Ayam", "Kucing", "Katak", "Penyu"], a: 1 },
+                    { q: "Tumbuhan memerlukan cahaya matahari, air, dan ______ untuk hidup subur.", o: ["Gula", "Udara", "Batu", "Kayu"], a: 1 },
+                    { q: "Apakah organ deria yang digunakan untuk mendengar bunyi loceng?", o: ["Mata", "Hidung", "Telinga", "Kulit"], a: 2 },
+                    { q: "Haiwan manakah yang hidup di dalam air?", o: ["Kucing", "Burung", "Ikan", "Arnab"], a: 2 },
+                    { q: "Apakah deria yang kita gunakan untuk merasa ais krim?", o: ["Lidah", "Kulit", "Telinga", "Hidung"], a: 0 },
+                    { q: "Tumbuhan manakah yang mempunyai duri tajam?", o: ["Pokok Ros / Kaktus", "Pokok Pisang", "Pokok Kelapa", "Pokok Betik"], a: 0 },
+                    { q: "Objek manakah yang akan tenggelam di dalam air?", o: ["Sudu besi", "Daun kering", "Pembaris kayu", "Bola plastik"], a: 0 },
+                    { q: "Apakah sumber cahaya semula jadi yang paling utama pada waktu siang?", o: ["Lampu suluh", "Matahari", "Bulan", "Lilin"], a: 1 },
+                    { q: "Antara hidupan berikut, manakah yang tidak boleh bergerak sendiri?", o: ["Kucing", "Pokok cili", "Burung pipit", "Semut"], a: 1 },
+                    { q: "Apakah makanan utama bagi seekor ulat beluncas?", o: ["Daging", "Daun", "Serangga kecil", "Buah-buahan"], a: 1 }
+                ],
+                l2: [
+                    { q: "Apakah planet yang paling dekat dengan matahari dalam sistem suria?", o: ["Zuhal", "Utarid", "Zuhrah", "Marikh"], a: 1 },
+                    { q: "Haiwan manakah yang dikategorikan sebagai herbivor (makan tumbuhan sahaja)?", o: ["Lembu", "Harimau", "Kucing", "Helang"], a: 0 },
+                    { q: "Apakah yang akan berlaku jika air dipanaskan sehingga mencapai suhu 100°C?", o: ["Membeku", "Mendidih & Mengewap", "Mencair", "Kondensasi"], a: 1 },
+                    { q: "Daya tarikan graviti bumi menyebabkan objek yang dilepaskan akan...", o: ["Melayang ke atas", "Jatuh ke bawah", "Bergerak ke tepi", "Berpusing-pusing"], a: 1 },
+                    { q: "Bahan manakah yang menyerap air dengan baik?", o: ["Kain tuala", "Plastik pembalut", "Kepingan kaca", "Sudu logam"], a: 0 },
+                    { q: "Haiwan manakah yang bernafas menggunakan insang?", o: ["Kura-kura", "Ikan lumba-lumba", "Ikan bawal", "Katak"], a: 2 },
+                    { q: "Apakah fungsi utama akar bagi tumbuhan?", o: ["Menyerap air dan nutrien", "Menghasilkan buah", "Menarik perhatian serangga", "Melakukan fotosintesis"], a: 0 },
+                    { q: "Mengapakah burung kutub mempunyai bulu yang tebal?", o: ["Untuk terbang tinggi", "Untuk melindungi daripada kesejukan melampau", "Untuk berenang pantas", "Untuk hiasan diri"], a: 1 },
+                    { q: "Bahan manakah yang bersifat asid?", o: ["Ubat gigi", "Air limau", "Sabun mandi", "Garam"], a: 1 },
+                    { q: "Apakah magnet yang berbentuk bulat rata?", o: ["Magnet bar", "Magnet silinder", "Magnet butang", "Magnet ladam"], a: 2 }
+                ],
+                l3: [
+                    { q: "Antara bahan berikut, manakah yang merupakan konduktor elektrik (boleh mengalirkan elektrik)?", o: ["Sudu besi", "Pembaris plastik", "Pemadam getah", "Tali kertas"], a: 0 },
+                    { q: "Apakah proses di mana tumbuhan menghasilkan makanannya sendiri?", o: ["Pernafasan", "Fotosintesis", "Penyerapan", "Kitaran Nitrogen"], a: 1 },
+                    { q: "Mengapakah kitaran udara penting untuk hidupan di Bumi?", o: ["Membantu pembakaran sahaja", "Membekalkan oksigen untuk bernafas", "Menyejukkan lautan", "Menghasilkan tanah baru"], a: 1 },
+                    { q: "Apakah gas utama yang dibebaskan oleh manusia semasa menghembus nafas?", o: ["Oksigen", "Karbon Dioksida", "Nitrogen", "Helium"], a: 1 },
+                    { q: "Apakah haiwan yang mempunyai tulang belakang (vertebrata)?", o: ["Cacing tanah", "Katak", "Siput babi", "Semut"], a: 1 },
+                    { q: "Sifat bahan manakah yang betul bagi pemadam getah?", o: ["Kenyal", "Rapuh", "Mengalirkan elektrik", "Terapung di air"], a: 0 },
+                    { q: "Antara berikut, yang manakah merupakan sumber tenaga boleh diperbaharui?", o: ["Arang batu", "Petroleum", "Tenaga Solar (Matahari)", "Gas asli"], a: 2 },
+                    { q: "Apakah perubahan keadaan bahan daripada pepejal terus menjadi gas?", o: ["Peleburan", "Pemejalwapan", "Kondensasi", "Pembekuan"], a: 1 },
+                    { q: "Apakah fungsi lapisan ozon di atmosfera?", o: ["Membekalkan hujan", "Menapis sinaran ultraungu (UV)", "Mengawal paras air laut", "Memerangkap haba bumi"], a: 1 },
+                    { q: "Apakah yang dimaksudkan dengan mikroorganisma?", o: ["Hidupan yang sangat besar", "Hidupan seni yang tidak boleh dilihat dengan mata kasar", "Sejenis tumbuhan herba", "Batuan halus"], a: 1 }
+                ]
+            },
+            english: {
+                l1: [
+                    { q: "What is the capital letter of 'b'?", o: ["D", "B", "P", "Q"], a: 1 },
+                    { q: "Choose the correct spelling for the animal 'Kucing':", o: ["Kat", "Cet", "Cat", "Catt"], a: 2 },
+                    { q: "Complete the sentence: 'The sky is ______.'", o: ["green", "blue", "yellow", "pink"], a: 1 },
+                    { q: "Which of these is a fruit?", o: ["Carrot", "Potato", "Apple", "Onion"], a: 2 },
+                    { q: "Choose the correct pronoun: '______ is my sister.'", o: ["He", "She", "It", "They"], a: 1 },
+                    { q: "What is the plural of 'Boy'?", o: ["Boys", "Boyes", "Boyz", "Boies"], a: 0 },
+                    { q: "What color is a banana?", o: ["Red", "Blue", "Yellow", "Purple"], a: 2 },
+                    { q: "Fill in the blank: 'I ______ a student.'", o: ["is", "am", "are", "was"], a: 1 },
+                    { q: "What is the opposite of 'HOT'?", o: ["Warm", "Cold", "Dry", "Spicy"], a: 1 },
+                    { q: "Identify the animal that can fly:", o: ["Fish", "Bird", "Dog", "Frog"], a: 1 }
+                ],
+                l2: [
+                    { q: "What is the plural form of 'Apple'?", o: ["Apples", "Appless", "Appli", "Applees"], a: 0 },
+                    { q: "Choose the antonym (opposite word) of 'BIG':", o: ["Large", "Huge", "Small", "Tall"], a: 2 },
+                    { q: "Fill in the blank: 'We ______ going to the school playground.'", o: ["is", "am", "are", "was"], a: 2 },
+                    { q: "Which of the following is a fruit?", o: ["Carrot", "Potato", "Mango", "Cabbage"], a: 2 },
+                    { q: "Choose the correct spelling:", o: ["Beautiful", "Beatiful", "Beautifull", "Beautifol"], a: 0 },
+                    { q: "What is the past tense of 'play'?", o: ["Playes", "Played", "Playing", "Plaid"], a: 1 },
+                    { q: "Complete the phrase: 'As brave as a ______.'", o: ["Lion", "Cat", "Mouse", "Rabbit"], a: 0 },
+                    { q: "Which word is a verb (action word)?", o: ["Happy", "Run", "Table", "Beautiful"], a: 1 },
+                    { q: "Choose the correct preposition: 'The book is ______ the table.'", o: ["in", "on", "under", "between"], a: 1 },
+                    { q: "Identify the correct sentence:", o: ["They is happy.", "He am happy.", "She is happy.", "I are happy."], a: 2 }
+                ],
+                l3: [
+                    { q: "Identify the noun in this sentence: 'The quick brown fox jumps over the lazy dog.'", o: ["quick", "jumps", "dog", "over"], a: 2 },
+                    { q: "Complete the sentence: 'She ______ her teeth every morning.'", o: ["brush", "brushes", "brushing", "brushed"], a: 1 },
+                    { q: "What is the past tense of the verb 'GO'?", o: ["Went", "Gone", "Going", "Goes"], a: 0 },
+                    { q: "Find the synonym of 'SMART':", o: ["Dull", "Intelligent", "Slow", "Quiet"], a: 1 },
+                    { q: "Identify the adjective in: 'She wore a beautiful blue dress.'", o: ["dress", "wore", "beautiful", "she"], a: 2 },
+                    { q: "Choose the correct conjunction: 'He wanted to play football, ______ it was raining.'", o: ["and", "or", "but", "so"], a: 2 },
+                    { q: "What is a person who cures sick people called?", o: ["Teacher", "Doctor", "Pilot", "Chef"], a: 1 },
+                    { q: "Which prefix can be added to the word 'happy' to mean 'not happy'?", o: ["dis-", "un-", "in-", "im-"], a: 1 },
+                    { q: "What is the comparative form of the adjective 'GOOD'?", o: ["Gooder", "Better", "Best", "More good"], a: 1 },
+                    { q: "Fill in the blank: 'If I study hard, I ______ pass the exam.'", o: ["would", "will", "did", "have"], a: 1 }
+                ]
+            },
+            iqra: {
+                l1: [
+                    { q: "Berapakah titik yang ada pada huruf Ba (ب)?", o: ["Dua di bawah", "Satu di bawah", "Satu di atas", "Tiga di atas"], a: 1 },
+                    { q: "Huruf Hijaiyah yang berbunyi 'Ta' ditulis seperti:", o: ["ت", "ب", "ث", "ج"], a: 0 },
+                    { q: "Apakah tanda baris yang berbunyi 'i' (bawah)?", o: ["Fathah (atas)", "Kasrah (bawah)", "Dhommah (depan)", "Sukun (mati)"], a: 1 },
+                    { q: "Huruf 'ج' dinamakan huruf:", o: ["Ha", "Kha", "Jim", "Ta"], a: 2 },
+                    { q: "Di manakah letaknya titik huruf 'خ' (Kha)?", o: ["Di tengah", "Di bawah", "Di atas", "Tiada titik"], a: 2 },
+                    { q: "Huruf 'ت' mempunyai berapa titik di atas?", o: ["Satu", "Dua", "Tiga", "Empat"], a: 1 },
+                    { q: "Baris di hadapan ( ُ ) dipanggil:", o: ["Fathah", "Kasrah", "Dhommah", "Tanwin"], a: 2 },
+                    { q: "Bunyi huruf 'ا' (Alif) berbaris atas (Fathah) ialah:", o: ["A", "I", "U", "An"], a: 0 },
+                    { q: "Sebutkan huruf selepas huruf 'Ta' (ت) dalam susunan Hijaiyah:", o: ["Ba (ب)", "Jim (ج)", "Tsa (ث)", "Ha (ح)"], a: 2 },
+                    { q: "Tanda baris di atas ( َ ) dipanggil:", o: ["Kasrah", "Fathah", "Dhommah", "Sukun"], a: 1 }
+                ],
+                l2: [
+                    { q: "Apabila baris dhommah (depan) diletakkan pada huruf 'ر' (ra), ia berbunyi:", o: ["Ra", "Ri", "Ru", "Ran"], a: 2 },
+                    { q: "Manakah antara berikut huruf 'Kha' (خ)?", o: ["ح", "ج", "خ", "ع"], a: 2 },
+                    { q: "Apakah fungsi tanda 'Sukun' ( ْ )?", o: ["Memanjangkan bunyi", "Mematikan bunyi huruf", "Mendengungkan bacaan", "Mendobelkan huruf"], a: 1 },
+                    { q: "Bunyi bacaan bagi huruf 'م' (Mim) berbaris bawah (Kasrah) ialah:", o: ["Ma", "Mi", "Mu", "Man"], a: 1 },
+                    { q: "Huruf 'ث' (Tsa) mempunyai berapa titik?", o: ["Satu", "Dua", "Tiga", "Tiada titik"], a: 2 },
+                    { q: "Apakah bunyi bagi huruf 'ب' yang mempunyai tanda sukun (بْ)?", o: ["Mati / bunyi pantulan 'eb'", "Bu", "Bi", "Ba"], a: 0 },
+                    { q: "Tanda baris berkembar (tanwin) berbaris dua di atas ditulis di:", o: ["Atas huruf", "Bawah huruf", "Tengah huruf", "Samping huruf"], a: 0 },
+                    { q: "Apakah sebutan bagi huruf 'ش'?", o: ["Sin", "Syin", "Sod", "Dhod"], a: 1 },
+                    { q: "Huruf 'ط' dibaca dengan sifat suara:", o: ["Nipis", "Tebal", "Dengung", "Panjang"], a: 1 },
+                    { q: "Tanda baris dua di hadapan ( ٌ ) berbunyi seperti huruf:", o: ["An", "In", "Un", "Mati"], a: 2 }
+                ],
+                l3: [
+                    { q: "Tanda 'Sabdu' atau 'Syaddah' ( ّ ) bermaksud:", o: ["Suara dipanjangkan", "Huruf dibaca berganda/tekan", "Suara disunyi", "Hukum dengung"], a: 1 },
+                    { q: "Apakah bunyi bacaan bagi 'Tanwin Kasratain' (baris dua di bawah) untuk huruf Alif (اً)?", o: ["An", "In", "Un", "Iii"], a: 1 },
+                    { q: "Hukum Mad Asli dibaca dengan panjang berapa harakat?", o: ["1 harakat", "2 harakat", "4 harakat", "6 harakat"], a: 1 },
+                    { q: "Apakah huruf-huruf Mad yang asal?", o: ["Alif, Wau, Ya (ا, و, ي)", "Hamzah, Ba, Ta", "Khaf, Lam, Mim", "Nun, Wau, Ha"], a: 0 },
+                    { q: "Huruf Qalqalah mempunyai sifat bunyi yang:", o: ["Memanjang", "Dengung", "Memantul/Melantun", "Halus"], a: 2 },
+                    { q: "Apakah bunyi bagi hukum Izhar Halki?", o: ["Dengung rapat", "Jelas dan nyata tanpa dengung", "Sembunyi suara", "Tebal"], a: 1 },
+                    { q: "Tanda melengkung seperti ombak ( ~ ) di atas huruf menandakan bacaan:", o: ["Pendek", "Dengung tebal", "Panjang lebih dari 2 harakat (Mad)", "Senyap"], a: 2 },
+                    { q: "Berapakah huruf-huruf Qalqalah semuanya?", o: ["3 huruf", "4 huruf", "5 huruf (ق, ط, ب, ج, د)", "6 huruf"], a: 2 },
+                    { q: "Apakah bunyi hukum 'Idgham Maal Ghunnah'?", o: ["Jelas nyata", "Dengung masuk ke dalam huruf seterusnya", "Pantulan suara", "Nipis"], a: 1 },
+                    { q: "Apabila huruf Nun mati (نْ) bertemu dengan huruf Ba (ب), hukum tajwidnya ialah:", o: ["Iqlab", "Izhar", "Ikhfa'", "Idgham"], a: 0 }
+                ]
+            },
+            teknologi: {
+                l1: [
+                    { q: "Apakah alat utama untuk menaip huruf di komputer?", o: ["Tetikus (Mouse)", "Papan Kekunci (Keyboard)", "Monitor", "Printer"], a: 1 },
+                    { q: "Alat manakah yang digunakan untuk mencetak dokumen atau lukisan ke atas kertas?", o: ["Monitor", "Pembesar Suara", "Mesin Pencetak (Printer)", "Seken"], a: 2 },
+                    { q: "Apakah fungsi utama 'Tetikus' (Mouse)?", o: ["Menaip e-mel", "Menggerakkan penunjuk (cursor)", "Menghidupkan elektrik", "Menyimpan gambar"], a: 1 },
+                    { q: "Komponen komputer yang memaparkan visual atau gambar disebut:", o: ["CPU", "Printer", "Skrin Monitor", "Keyboard"], a: 2 },
+                    { q: "Alat mudah alih yang digunakan untuk membuat panggilan dan menghantar pesanan ringkas ialah:", o: ["Televisyen", "Radio", "Telefon Pintar", "Kamera"], a: 2 },
+                    { q: "Alat manakah yang mengeluarkan bunyi muzik dari komputer?", o: ["Tetikus", "Skrin Monitor", "Pembesar Suara (Speaker)", "Printer"], a: 2 },
+                    { q: "Untuk merakam gambar kita secara langsung, kita menggunakan alat:", o: ["Mikrofon", "Kamera Web (Webcam)", "Tetikus", "Keyboard"], a: 1 },
+                    { q: "Antara berikut, manakah peranti komputer berbentuk nipis dan boleh dibawa ke mana-mana?", o: ["Komputer riba (Laptop)", "Komputer meja (Desktop)", "Mesin cetak gergasi", "Pelayan"], a: 0 },
+                    { q: "Alat manakah yang digunakan untuk memasukkan suara kita ke dalam komputer?", o: ["Pembesar suara", "Tetikus", "Mikrofon", "Seken"], a: 2 },
+                    { q: "Apakah fungsi utama butang kuasa (Power Button) pada CPU?", o: ["Mencetak gambar", "Menghidupkan atau mematikan komputer", "Meningkatkan bunyi", "Membuka folder"], a: 1 }
+                ],
+                l2: [
+                    { q: "Apakah kegunaan utama aplikasi 'Pelayar Internet' (Web Browser seperti Chrome)?", o: ["Untuk melukis gambar", "Untuk melayari laman web", "Untuk membaiki komputer", "Untuk mengira matematik"], a: 1 },
+                    { q: "Apakah komponen komputer yang bertindak sebagai 'otak' untuk memproses arahan?", o: ["CPU", "Keyboard", "Speaker", "Pendrive"], a: 0 },
+                    { q: "Antara berikut, yang manakah merupakan peranti storan untuk menyimpan fail?", o: ["Tetikus", "Pendrive (USB Drive)", "Skrin", "Kabel Kuasa"], a: 1 },
+                    { q: "Apakah nama peranti pintar yang boleh dibawa ke mana-mana dan mempunyai skrin sentuh?", o: ["Komputer Meja", "Telefon Pintar", "Televisyen", "Radio Antik"], a: 1 },
+                    { q: "Apakah nama rangkaian global yang menghubungkan berjuta-juta komputer di seluruh dunia?", o: ["Internet", "Bluetooth", "Kabel LAN", "CPU"], a: 0 },
+                    { q: "Apakah fungsi butang 'Back' pada pelayar web?", o: ["Menutup pelayar", "Kembali ke laman web sebelum ini", "Menyimpan gambar", "Memadam fail"], a: 1 },
+                    { q: "Apakah cara terbaik untuk memindahkan fail digital dari komputer sekolah ke rumah?", o: ["Gunakan Pendrive atau Cloud Storage", "Cetak atas kertas", "Tulis tangan", "Ambil gambar guna kamera"], a: 0 },
+                    { q: "Apakah peranti input yang membaca kod bar pada barang-barang di pasar raya?", o: ["Mesin cetak", "Pengimbas kod bar (Barcode Scanner)", "Monitor", "Keyboard"], a: 1 },
+                    { q: "Apakah nama teknologi tanpa wayar jarak dekat untuk berkongsi fail atau lagu?", o: ["Kabel Kuasa", "Bluetooth", "Printer", "Seken"], a: 1 },
+                    { q: "E-mel digunakan untuk:", o: ["Menghantar surat elektronik menerusi internet", "Membasuh pinggan", "Menonton televisyen", "Mengawal robot"], a: 0 }
+                ],
+                l3: [
+                    { q: "Apakah maksud singkatan internet WWW?", o: ["World Wide Web", "World Word Web", "Web Wide World", "World Web Wide"], a: 0 },
+                    { q: "Mengapakah kita perlu menggunakan kata laluan (password) yang kuat?", o: ["Supaya komputer lebih laju", "Supaya akaun kita selamat daripada penggodam", "Supaya skrin jadi lebih terang", "Supaya mudah diingati rakan"], a: 1 },
+                    { q: "Apakah kod binari asas yang difahami oleh komputer?", o: ["Huruf A hingga Z", "Nombor 1 hingga 9", "Kod 0 dan 1", "Simbol Khas"], a: 2 },
+                    { q: "Apakah fungsi program Antivirus di dalam komputer?", o: ["Membuat lukisan menarik", "Melindungi komputer daripada serangan perisian berbahaya (Virus)", "Meningkatkan kelajuan internet", "Merapikan papan kekunci"], a: 1 },
+                    { q: "Apakah perisian utama yang mengurus perkakasan dan perisian lain dalam komputer (Contoh: Windows, macOS)?", o: ["Sistem Operasi (Operating System)", "Microsoft Word", "Google Chrome", "Adobe Photoshop"], a: 0 },
+                    { q: "Apakah maksud istilah 'Muat turun' (Download)?", o: ["Menghantar fail dari komputer kita ke internet", "Menyimpan fail dari internet ke dalam peranti kita", "Memadam fail dalam komputer", "Menutup komputer secara paksa"], a: 1 },
+                    { q: "Sistem penyimpanan data di pelayan internet awam dipanggil:", o: ["Penyimpanan Awan (Cloud Storage)", "Storan Pendrive", "Storan Cakera Liut", "Kad Memori"], a: 0 },
+                    { q: "Apakah peranti yang menukar isyarat digital komputer kepada isyarat internet melalui talian telefon?", o: ["Modem/Router", "Printer", "CPU", "Speaker"], a: 0 },
+                    { q: "Apakah nama perisian yang digunakan untuk menaip laporan atau karangan sekolah?", o: ["Perisian Pemprosesan Perkataan (Word Processor)", "Pelayar Web", "Permainan video", "Sistem Operasi"], a: 0 },
+                    { q: "Apakah etika utama yang baik semasa berkomunikasi di internet?", o: ["Menggunakan bahasa yang kasar", "Menyebarkan berita palsu", "Sopan santun dan menghormati pengguna lain", "Berkongsi kata laluan akaun kita"], a: 2 }
+                ]
+            },
+            sejarah: {
+                l1: [
+                    { q: "Siapakah Bapa Kemerdekaan Malaysia?", o: ["Tunku Abdul Rahman", "Tun Abdul Razak", "Tun Hussein Onn", "Tun Dr. Mahathir"], a: 0 },
+                    { q: "Pada tarikh bilakah negara kita menyambut Hari Kemerdekaan?", o: ["31 Ogos 1957", "16 September 1963", "31 Ogos 1963", "1 Mei 1957"], a: 0 },
+                    { q: "Apakah bunga kebangsaan bagi negara Malaysia?", o: ["Bunga Mawar", "Bunga Raya", "Bunga Melur", "Bunga Orkid"], a: 1 },
+                    { q: "Apakah nama Ibu Negara Malaysia?", o: ["Kuala Lumpur", "Putrajaya", "Ipoh", "George Town"], a: 0 },
+                    { q: "Apakah gelaran bagi Ketua Negara Malaysia?", o: ["Perdana Menteri", "Yang di-Pertuan Agong", "Sultan", "Menteri Besar"], a: 1 },
+                    { q: "Apakah warna pada bendera Malaysia yang melambangkan keberanian?", o: ["Biru", "Merah", "Kuning", "Putih"], a: 1 },
+                    { q: "Berapakah jumlah warna yang ada pada bendera Jalur Gemilang?", o: ["2 warna", "3 warna", "4 warna", "5 warna"], a: 2 },
+                    { q: "Apakah lambang agama Islam pada bendera Jalur Gemilang?", o: ["Bintang pecah 14", "Anak bulan", "Jalur merah", "Warna putih"], a: 1 },
+                    { q: "Di manakah terletaknya bangunan bersejarah Kota A Famosa?", o: ["Melaka", "Pulau Pinang", "Kedah", "Johor"], a: 0 },
+                    { q: "Siapakah Perdana Menteri Malaysia yang pertama?", o: ["Tunku Abdul Rahman", "Tun Abdul Razak", "Tun Hussein Onn", "Tun Dr. Mahathir"], a: 0 }
+                ],
+                l2: [
+                    { q: "Berapakah jalur warna yang terdapat pada bendera Jalur Gemilang?", o: ["10", "12", "14", "16"], a: 2 },
+                    { q: "Apakah warna pada Jalur Gemilang yang melambangkan perpaduan rakyat Malaysia?", o: ["Merah", "Biru Tua", "Kuning", "Putih"], a: 1 },
+                    { q: "Di manakah Tunku Abdul Rahman melaungkan laungan 'MERDEKA!' pada tahun 1957?", o: ["Stadium Merdeka", "Putrajaya", "Dataran Merdeka", "Muzium Negara"], a: 0 },
+                    { q: "Apakah nama lagu kebangsaan negara Malaysia?", o: ["Negaraku", "Jalur Gemilang", "Keranamu Malaysia", "Satu Malaysia"], a: 0 },
+                    { q: "Apakah nama bendera rasmi negara Malaysia?", o: ["Jalur Gemilang", "Jalur Merdeka", "Jalur Perpaduan", "Jalur Kebangsaan"], a: 0 },
+                    { q: "Apakah warna Diraja bagi negara kita Malaysia?", o: ["Biru", "Merah", "Kuning", "Hijau"], a: 2 },
+                    { q: "Siapakah tokoh perjuangan menentang British di Pahang?", o: ["Tok Janggut", "Mat Kilau", "Rentap", "Dato' Bahaman"], a: 3 },
+                    { q: "Pusat Pentadbiran Kerajaan Persekutuan Malaysia terletak di:", o: ["Kuala Lumpur", "Putrajaya", "Cyberjaya", "Shah Alam"], a: 1 },
+                    { q: "Negeri manakah di Malaysia yang dikenali dengan gelaran 'Darul Ridzuan'?", o: ["Johor", "Kedah", "Perak", "Kelantan"], a: 2 },
+                    { q: "Apakah nama bangunan pencakar langit berkembar yang terkenal di Kuala Lumpur?", o: ["Menara KL", "Menara Berkembar Petronas (KLCC)", "Menara TRX", "Menara Merdeka 118"], a: 1 }
+                ],
+                l3: [
+                    { q: "Bilakah Hari Malaysia disambut secara rasmi setiap tahun?", o: ["31 Ogos", "16 September", "1 Januari", "25 Disember"], a: 1 },
+                    { q: "Apakah prinsip Rukun Negara yang pertama?", o: ["Kesetiaan kepada Raja dan Negara", "Keluhuran Perlembagaan", "Kepercayaan kepada Tuhan", "Kesopanan dan Kesusilaan"], a: 2 },
+                    { q: "Negeri manakah di Malaysia yang mempunyai ketua negeri bergelar 'Yang di-Pertua Negeri'?", o: ["Johor", "Perak", "Sarawak", "Selangor"], a: 2 },
+                    { q: "Apakah nama perlembagaan bertulis terawal yang dijumpai di Melaka?", o: ["Hukum Kanun Melaka", "Undang-Undang Laut Melaka", "Perlembagaan Persekutuan", "Piagam Madinah"], a: 0 },
+                    { q: "Siapakah tokoh pejuang tempatan di Sarawak yang terkenal dengan slogan 'Agi Hidup, Agi Ngelaban'?", o: ["Rentap", "Mat Salleh", "Tok Janggut", "Antanom"], a: 0 },
+                    { q: "Apakah nama empayar melayu lama yang diasaskan oleh Parameswara sekitar tahun 1400?", o: ["Kesultanan Melayu Melaka", "Kerajaan Johor-Riau", "Kerajaan Kedah Tua", "Empayar Srivijaya"], a: 0 },
+                    { q: "Berapakah jumlah prinsip yang terkandung dalam Rukun Negara?", o: ["4 prinsip", "5 prinsip", "6 prinsip", "7 prinsip"], a: 1 },
+                    { q: "Siapakah Yang di-Pertuan Agong yang pertama bagi Persekutuan Tanah Melayu?", o: ["Tuanku Abdul Rahman (Negeri Sembilan)", "Sultan Abu Bakar", "Sultan Hisamuddin", "Tuanku Syed Putra"], a: 0 },
+                    { q: "Apakah nama perjanjian yang ditandatangani untuk penubuhan Malaysia pada 1963?", o: ["Perjanjian London", "Perjanjian Malaysia (MA63)", "Perjanjian Pangkor", "Perjanjian Bangkok"], a: 1 },
+                    { q: "Apakah lambang 5 bilah keris yang ada pada Jata Negara Malaysia?", o: ["Mewakili 5 Negeri Melayu Tidak Bersekutu", "Mewakili 5 rukun Islam", "Mewakili 5 prinsip Rukun Negara", "Mewakili 5 buah keluarga diraja"], a: 0 }
+                ]
+            },
+            farduanin: {
+                l1: [
+                    { q: "Berapakah rukun Islam semuanya?", o: ["5 perkara", "6 perkara", "10 perkara", "13 perkara"], a: 0 },
+                    { q: "Apakah rukun Islam yang pertama?", o: ["Mengerjakan Solat", "Mengucap Dua Kalimah Syahadah", "Berpuasa di bulan Ramadan", "Menunaikan Zakat"], a: 1 },
+                    { q: "Berapakah bilangan rakaat bagi solat Subuh?", o: ["2 rakaat", "3 rakaat", "4 rakaat", "5 rakaat"], a: 0 },
+                    { q: "Apakah rukun Islam yang kedua?", o: ["Mengucap Syahadah", "Mendirikan Solat 5 Waktu", "Berpuasa", "Mengerjakan Haji"], a: 1 },
+                    { q: "Zakat fitrah wajib ditunaikan pada bulan:", o: ["Syawal", "Ramadan", "Zulhijjah", "Muharram"], a: 1 },
+                    { q: "Rukun Iman mengandungi berapa perkara?", o: ["5 perkara", "6 perkara", "7 perkara", "10 perkara"], a: 1 },
+                    { q: "Apakah nama kitab suci umat Islam?", o: ["Taurat", "Injil", "Zabur", "Al-Quran"], a: 3 },
+                    { q: "Kepada siapakah kita wajib menyembah?", o: ["Malaikat", "Nabi", "Allah SWT", "Ibu Bapa"], a: 2 },
+                    { q: "Siapakah nama nabi terakhir kita?", o: ["Nabi Ibrahim AS", "Nabi Musa AS", "Nabi Isa AS", "Nabi Muhammad SAW"], a: 3 },
+                    { q: "Apakah nama solat fardu yang didirikan pada waktu malam selepas maghrib?", o: ["Solat Zohor", "Solat Asar", "Solat Isyak", "Solat Subuh"], a: 2 }
+                ],
+                l2: [
+                    { q: "Rukun Iman yang kedua ialah percaya kepada...", o: ["Kitab", "Malaikat", "Rasul", "Hari Kiamat"], a: 1 },
+                    { q: "Sebelum menunaikan solat, kita wajib melakukan ibadah apa untuk bersuci?", o: ["Mandi wajib", "Berwuduk", "Bertayammum", "Membasuh kaki"], a: 1 },
+                    { q: "Berapakah jumlah nama-nama Allah yang mulia (Asma'ul Husna)?", o: ["20", "50", "99", "100"], a: 2 },
+                    { q: "Apakah hukum menghormati kedua ibu bapa dalam Islam?", o: ["Wajib", "Sunat", "Makruh", "Harus"], a: 0 },
+                    { q: "Solat fardu yang mempunyai 3 rakaat ialah solat:", o: ["Asar", "Maghrib", "Isyak", "Subuh"], a: 1 },
+                    { q: "Apakah hukum menutup aurat bagi umat Islam?", o: ["Wajib", "Sunat", "Harus", "Makruh"], a: 0 },
+                    { q: "Berikut adalah perkara najis KECUALI:", o: ["Darah", "Air kencing", "Air mutlak", "Muntah"], a: 2 },
+                    { q: "Puasa Ramadan merupakan rukun Islam yang ke-:", o: ["Kedua", "Ketiga", "Keempat", "Kelima"], a: 2 },
+                    { q: "Berapakah bilangan malaikat yang wajib kita ketahui?", o: ["10 malaikat", "25 malaikat", "99 malaikat", "13 malaikat"], a: 0 },
+                    { q: "Tindakan menggantikan wuduk menggunakan debu tanah yang suci dipanggil:", o: ["Mandi sunat", "Istinja'", "Bertayammum", "Samak"], a: 2 }
+                ],
+                l3: [
+                    { q: "Berapakah rukun solat yang wajib dipenuhi semasa bersolat?", o: ["5", "10", "13", "17"], a: 2 },
+                    { q: "Antara perkara berikut, yang manakah MEMBATALKAN wuduk?", o: ["Makan nasi", "Tidur terlentang secara tetap", "Keluar angin (kentut)", "Ketawa kuat"], a: 2 },
+                    { q: "Siapakah malaikat yang ditugaskan untuk menyampaikan wahyu kepada para rasul?", o: ["Malaikat Jibril", "Malaikat Mikail", "Malaikat Israfil", "Malaikat Izrail"], a: 0 },
+                    { q: "Najis yang berat (seperti anjing/babi) dikategorikan sebagai najis:", o: ["Mukhaffafah", "Mutawassitah", "Mughallazah", "Hukmiyah"], a: 2 },
+                    { q: "Rukun solat dibahagikan kepada berapa bahagian utama?", o: ["2 (Wajib & Sunat)", "3 (Qalbi, Qauli & Fi'li)", "4 (Awal, Tengah, Akhir & Penutup)", "Semua salah"], a: 1 },
+                    { q: "Apakah nama malaikat pencatat amalan kebaikan manusia?", o: ["Malaikat Raqib", "Malaikat Atid", "Malaikat Malik", "Malaikat Ridzwan"], a: 0 },
+                    { q: "Antara berikut, manakah air mutlak (suci lagi menyucikan)?", o: ["Air teh manis", "Air hujan", "Air kelapa", "Air kopi"], a: 1 },
+                    { q: "Sifat 'Siddiq' bagi para rasul bermaksud:", o: ["Bijaksana", "Menyampaikan", "Benar/Jujur", "Dipercayai"], a: 2 },
+                    { q: "Berapakah jumlah rasul yang wajib diketahui oleh umat Islam?", o: ["10 orang", "25 orang", "99 orang", "313 orang"], a: 1 },
+                    { q: "Apakah maksud sifat 'Wujud' bagi Allah SWT dalam sifat 20?", o: ["Ada", "Sedia", "Kekal", "Berbeda dengan makhluk"], a: 0 }
+                ]
+            },
+            seni: {
+                l1: [
+                    { q: "Antara warna berikut, yang manakah warna asas?", o: ["Hijau", "Merah", "Ungu", "Oren"], a: 1 },
+                    { q: "Campuran warna Biru dan Kuning akan menghasilkan warna apa?", o: ["Oren", "Hijau", "Ungu", "Coklat"], a: 1 },
+                    { q: "Apakah garisan yang digunakan untuk melukis ombak laut?", o: ["Garisan Putus-putus", "Garisan Melengkung/Beralun", "Garisan Lurus Tegak", "Garisan Zig-zag"], a: 1 },
+                    { q: "Bentuk segi tiga mempunyai berapa penjuru?", o: ["2 penjuru", "3 penjuru", "4 penjuru", "5 penjuru"], a: 1 },
+                    { q: "Apakah warna gembira yang cerah?", o: ["Hitam", "Kuning", "Coklat Gelap", "Kelabu"], a: 1 },
+                    { q: "Alat manakah yang digunakan untuk memotong kertas dalam aktiviti seni?", o: ["Berus lukisan", "Gunting", "Krayon", "Gam"], a: 1 },
+                    { q: "Apakah bahan pewarna yang diperbuat daripada lilin?", o: ["Cat minyak", "Warna air", "Krayon", "Pensel warna"], a: 2 },
+                    { q: "Aktiviti menampal objek pada lukisan menggunakan pelekat disebut:", o: ["Mewarna", "Menggunting", "Menampal/Gam", "Melakar"], a: 2 },
+                    { q: "Rupa bulatan dibina daripada garisan melengkung yang:", o: ["Putus-putus", "Bercabang", "Bertemu hujung ke pangkal", "Lurus"], a: 2 },
+                    { q: "Warna putih dicampur hitam menghasilkan warna:", o: ["Kelabu", "Biru muda", "Coklat", "Hijau muda"], a: 0 }
+                ],
+                l2: [
+                    { q: "Apakah yang dimaksudkan dengan warna sekunder?", o: ["Warna yang paling gelap", "Warna hasil campuran dua warna asas", "Warna yang tidak boleh dicampur", "Warna putih dan hitam"], a: 1 },
+                    { q: "Bahan manakah yang paling sesuai untuk teknik lukisan warna air?", o: ["Krayon", "Kertas Lukisan Tebal (Aquarelle)", "Plastisin", "Pensel Arang"], a: 1 },
+                    { q: "Apakah teknik kraf tradisional menghasilkan corak pada kain menggunakan lilin dan pewarna?", o: ["Tenunan", "Anyaman", "Batik", "Tekatan"], a: 2 },
+                    { q: "Bentuk bulatan (2D) apabila diberi kesan cahaya dan bayang (3D) akan kelihatan seperti...", o: ["Kubus", "Silinder", "Sfera", "Kon"], a: 2 },
+                    { q: "Campuran warna Merah dan Kuning menghasilkan warna:", o: ["Hijau", "Oren", "Ungu", "Merah jambu"], a: 1 },
+                    { q: "Apakah teknik melukis dengan menyusun titik-titik kecil rapat?", o: ["Teknik lorekan", "Teknik pointillisme (titik)", "Teknik gosokan", "Teknik kolaj"], a: 1 },
+                    { q: "Bahan semula jadi yang sering digunakan untuk kraf anyaman tradisional ialah:", o: ["Plastik", "Daun mengkuang", "Kain sintetik", "Kertas khabar"], a: 1 },
+                    { q: "Antara berikut, manakah warna sejuk?", o: ["Merah", "Oren", "Kuning", "Biru"], a: 3 },
+                    { q: "Rupa geometri merujuk kepada rupa yang mempunyai:", o: ["Bentuk tidak sekata", "Sudut dan sempadan yang tepat", "Unsur semula jadi", "Garisan beralun sahaja"], a: 1 },
+                    { q: "Teknik menghasilkan corak dengan meletakkan kertas di atas permukaan bertekstur lalu digosok dengan pensel dipanggil:", o: ["Catan", "Gosokan", "Capan", "Ikatan"], a: 1 }
+                ],
+                l3: [
+                    { q: "Apakah rupa organik yang terdapat di alam semula jadi?", o: ["Rupa segitiga", "Rupa daun dan bunga", "Rupa kotak kasut", "Rupa bintang buatan"], a: 1 },
+                    { q: "Dalam seni, teknik menampal cebisan kertas, fabrik atau bahan lain ke atas lukisan dipanggil...", o: ["Montaj", "Kolaj", "Gurisan", "Catan"], a: 1 },
+                    { q: "Apakah fungsi utama garisan 'Perspektif' dalam lukisan pemandangan?", o: ["Mewarnakan objek", "Menunjukkan kesan jarak jauh dan dekat", "Membuat garisan luar sahaja", "Meningkatkan kontras warna"], a: 1 },
+                    { q: "Warna tertier dihasilkan daripada campuran:", o: ["Satu warna asas dan satu warna sekunder bersebelahan", "Dua warna sekunder", "Tiga warna asas", "Warna putih dan warna hitam"], a: 0 },
+                    { q: "Apakah yang dimaksudkan dengan 'Kontras' dalam reka bentuk seni?", o: ["Unsur yang kelihatan serupa", "Perbezaan ketara antara dua unsur bersebelahan", "Kelajuan melukis", "Kecerahan keseluruhan skrin"], a: 1 },
+                    { q: "Teknik gurisan biasanya dihasilkan dengan mengorek permukaan lilin tebal menggunakan:", o: ["Alat tajam/lidi", "Berus basah", "Pemadam", "Krayon cair"], a: 0 },
+                    { q: "Aktiviti menghasilkan corak capan boleh menggunakan bahan semula jadi seperti:", o: ["Kepingan plastik", "Keratan sayur bendi / kentang", "Sudu besi", "Krayon"], a: 1 },
+                    { q: "Apakah prinsip rekaan yang mewujudkan rasa stabil dan sama berat dalam karya seni?", o: ["Imbangan (Balance)", "Pergerakan", "Penegasan", "Kepelbagaian"], a: 0 },
+                    { q: "Dalam teori warna, warna Merah, Kuning dan Oren diklasifikasikan sebagai:", o: ["Warna neutral", "Warna sejuk", "Warna panas", "Warna monokromatik"], a: 2 },
+                    { q: "Apakah takrifan bagi jaluran anyaman yang melintang semasa membuat anyaman?", o: ["Lakar", "Menenun", "Pakan", "Ansi"], a: 2 }
+                ]
+            }
+        };
+
+        const subTitles = {
+            matematik: "Matematik Genius",
+            jawi: "Pintar Jawi",
+            sains: "Sains Angkasa",
+            english: "English Quest",
+            iqra: "Pintar Iqra'",
+            teknologi: "Hero Teknologi",
+            sejarah: "Sejarah Kita",
+            farduanin: "Fardu Ain",
+            seni: "Dunia Seni"
+        };
+
+        // --- 5. NAVIGATION & REGISTRATION LOGIC ---
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function registerUser() {
+            const nameInput = document.getElementById('fullname').value.trim();
+            if (nameInput === "") {
+                playTone(300, 'sawtooth', 0.2);
+                showNotification("Sila masukkan nama penuh anda untuk teruskan!", "fa-circle-exclamation");
+                return;
+            }
+            currentUsername = nameInput.toUpperCase();
+            document.getElementById('user-display-name').textContent = currentUsername;
+            document.getElementById('user-display').style.display = "flex";
+            
+            showScreen('screen-dashboard');
+            initAudio();
+            playTone(600, 'sine', 0.15);
+            setTimeout(() => playTone(800, 'sine', 0.2), 150);
+            showNotification(`Selamat datang, ${currentUsername}!`, "fa-circle-check");
+        }
+
+        function goBackToDashboard() {
+            stopArCamera();
+            showScreen('screen-dashboard');
+            updateBadgeUI();
+        }
+
+        // --- 6. SUBJECT & LEVEL SELECT FLOW ---
+        function selectSubjectLevels(subject) {
+            currentSubject = subject;
+            document.getElementById('lvl-select-subject-title').textContent = subTitles[subject];
+            updateLevelStatusBadges();
+            showScreen('screen-level-select');
+            playTone(600, 'sine', 0.15);
+        }
+
+        function updateLevelStatusBadges() {
+            for (let lvl = 1; lvl <= 3; lvl++) {
+                const badge = document.getElementById(`badge-sub-l${lvl}`);
+                const isPassed = completedSubjects[`${currentSubject}_l${lvl}`];
+                if (isPassed) {
+                    badge.textContent = "Selesai (10/10) ⭐";
+                    badge.className = "level-status-badge unlocked";
+                } else {
+                    badge.textContent = "Belum Selesai";
+                    badge.className = "level-status-badge locked";
+                }
+            }
+        }
+
+        function exitToLevelSelect() {
+            selectSubjectLevels(currentSubject);
+        }
+
+        function startSubjectLevel(level) {
+            currentLevel = level;
+            currentQuestionIdx = 0;
+            currentScore = 0;
+
+            document.getElementById('game-subject-title').textContent = subTitles[currentSubject];
+            showScreen('screen-gameplay');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const levelKey = `l${currentLevel}`;
+            const allQuestions = questionsDatabase[currentSubject][levelKey];
+            const currentQ = allQuestions[currentQuestionIdx];
+            
+            // Progress Bar
+            const totalQs = allQuestions.length;
+            const progressPct = (currentQuestionIdx / totalQs) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPct}%`;
+
+            document.getElementById('level-badge').textContent = `Level ${currentLevel}`;
+            document.getElementById('score-badge').textContent = `Markah: ${currentScore}/${totalQs}`;
+            document.getElementById('feedback').textContent = "";
+
+            const qTextElement = document.getElementById('q-text');
+            const qArabicElement = document.getElementById('q-arabic');
+
+            // Specialized formatting for Jawi/Iqra
+            if (currentSubject === 'iqra' || currentSubject === 'jawi') {
+                qTextElement.textContent = currentQ.q;
+                if (currentQ.q.includes('(')) {
+                    const match = currentQ.q.match(/\(([^)]+)\)/);
+                    if (match) {
+                        qArabicElement.textContent = match[1];
+                        qArabicElement.style.display = "block";
+                    } else {
+                        qArabicElement.style.display = "none";
+                    }
+                } else {
+                    qArabicElement.style.display = "none";
+                }
+            } else {
+                qTextElement.textContent = currentQ.q;
+                qArabicElement.style.display = "none";
+            }
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = "";
+
+            const letters = ["A", "B", "C", "D"];
+            currentQ.o.forEach((optionText, index) => {
+                const btn = document.createElement('button');
+                btn.className = "option-btn";
+                btn.onclick = () => checkAnswer(index, btn);
+                btn.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${optionText}</div>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIdx, clickedBtn) {
+            const levelKey = `l${currentLevel}`;
+            const allQuestions = questionsDatabase[currentSubject][levelKey];
+            const currentQ = allQuestions[currentQuestionIdx];
+            const correctIdx = currentQ.a;
+            
+            const allButtons = document.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => btn.removeAttribute('onclick'));
+
+            const feedback = document.getElementById('feedback');
+            const isCorrect = (selectedIdx === correctIdx);
+
+            if (isCorrect) {
+                clickedBtn.classList.add('correct');
+                feedback.textContent = "Tahniah! Jawapan anda BETUL! 🎉";
+                feedback.style.color = "var(--success)";
+                currentScore++;
+                playSoundSuccess();
+            } else {
+                clickedBtn.classList.add('wrong');
+                allButtons[correctIdx].classList.add('correct');
+                feedback.textContent = "Aduh, jawapan kurang tepat. Teruskan mencuba! 💡";
+                feedback.style.color = "var(--secondary)";
+                playSoundFail();
+            }
+
+            setTimeout(() => {
+                currentQuestionIdx++;
+                if (currentQuestionIdx < allQuestions.length) {
+                    loadQuestion();
+                } else {
+                    finishLevelGame();
+                }
+            }, 2000);
+        }
+
+        function finishLevelGame() {
+            const finalScore = currentScore;
+            const isPassed = (finalScore === 10);
+            
+            if (isPassed) {
+                completedSubjects[`${currentSubject}_l${currentLevel}`] = true;
+            }
+
+            document.getElementById('summary-score').textContent = finalScore;
+            
+            const msgElement = document.getElementById('summary-msg');
+            const actionsContainer = document.getElementById('summary-actions');
+            const trophy = document.getElementById('summary-trophy');
+            
+            actionsContainer.innerHTML = "";
+
+            if (isPassed) {
+                // TAHNIAH - Skor 10/10 Sempurna
+                trophy.style.color = "var(--accent)";
+                msgElement.innerHTML = `<strong>Taniah Sempurna!</strong> Anda menjawab kesemua 10 soalan dengan betul pada Level ${currentLevel}. Sijil Penghargaan anda kini sedia untuk dijanakan!`;
+                
+                const certBtn = document.createElement('button');
+                certBtn.className = "btn btn-success";
+                certBtn.style.flex = "1";
+                certBtn.style.minWidth = "160px";
+                certBtn.innerHTML = `<i class="fa-solid fa-award"></i> Dapatkan Sijil`;
+                certBtn.onclick = () => generateAndDisplayCertificate();
+                actionsContainer.appendChild(certBtn);
+                
+                playSoundVictory();
+            } else {
+                // GAGAL - Kurang daripada 10 betul
+                trophy.style.color = "#a0a0a0";
+                msgElement.innerHTML = `Sikit lagi! Anda mendapat <strong>${finalScore}/10</strong>. Anda perlu menjawab kesemua 10 soalan dengan betul untuk mendapatkan sijil. Jangan putus asa, sila cuba semula!`;
+                
+                const retryBtn = document.createElement('button');
+                retryBtn.className = "btn btn-secondary";
+                retryBtn.style.flex = "1";
+                retryBtn.style.minWidth = "160px";
+                retryBtn.innerHTML = `<i class="fa-solid fa-rotate-left"></i> Cuba Lagi (Main Semula)`;
+                retryBtn.onclick = () => startSubjectLevel(currentLevel);
+                actionsContainer.appendChild(retryBtn);
+                
+                playSoundFail();
+            }
+
+            // Butang Kembali
+            const backBtn = document.createElement('button');
+            backBtn.className = "btn btn-primary";
+            backBtn.style.flex = "1";
+            backBtn.style.minWidth = "160px";
+            backBtn.innerHTML = `<i class="fa-solid fa-arrow-left"></i> Pilih Level Lain`;
+            backBtn.onclick = () => exitToLevelSelect();
+            actionsContainer.appendChild(backBtn);
+
+            showScreen('screen-summary');
+        }
+
+        function updateBadgeUI() {
+            Object.keys(questionsDatabase).forEach(sub => {
+                const badge = document.getElementById(`badge-${sub}`);
+                if (badge) {
+                    let passedCount = 0;
+                    for (let lvl = 1; lvl <= 3; lvl++) {
+                        if (completedSubjects[`${sub}_l${lvl}`]) passedCount++;
+                    }
+                    if (passedCount > 0) {
+                        badge.textContent = `Selesai (${passedCount}/3 Level) ⭐`;
+                        badge.style.background = "#e2f9f5";
+                        badge.style.color = "var(--success)";
+                    } else {
+                        badge.textContent = "Terbuka";
+                        badge.style.background = "#eceaff";
+                        badge.style.color = "var(--primary)";
+                    }
+                }
+            });
+        }
+
+
+        // --- 7. AR SIMULATOR LOGIC (Alam Suria & Pengangkutan Awam) ---
+        let arStream = null;
+        let activeArMode = "";
+
+        const planetData = {
+            matahari: { n: "Matahari", d: "Bintang gergasi pusat sistem suria kita. Ia mengeluarkan cahaya dan haba untuk hidupan di Bumi." },
+            utarid: { n: "Utarid", d: "Planet paling dekat dengan matahari. Sangat panas pada waktu siang dan sangat sejuk pada waktu malam!" },
+            zuhrah: { n: "Zuhrah", d: "Planet kedua paling dekat dengan matahari. Ia merupakan planet paling panas dalam sistem suria." },
+            bumi: { n: "Bumi", d: "Satu-satunya planet yang didiami oleh hidupan, kaya dengan air dan lapisan atmosfera pelindung." },
+            marikh: { n: "Marikh", d: "Digelar sebagai 'Planet Merah' kerana permukaan tanahnya yang berdebu besi merah." }
+        };
+
+        const transportationData = {
+            mrt: { n: "MRT / LRT (Kereta Api Elektrik)", d: "Pengangkutan awam yang laju di bandar raya, mesra alam, dan mengurangkan kesesakan jalan raya." },
+            bas: { n: "Bas Awam", d: "Membawa ramai penumpang ke pelbagai destinasi bandar. Murah dan mudah diakses!" },
+            feri: { n: "Feri & Bot", d: "Pengangkutan air yang penting untuk menghubungkan kawasan pulau dengan tanah besar." }
+        };
+
+        function startAR(mode) {
+            activeArMode = mode;
+            showScreen('screen-ar');
+            hideArInfo();
+
+            const titleEl = document.getElementById('ar-title');
+            const instructEl = document.getElementById('ar-instruction-bar');
+            const layerEl = document.getElementById('ar-layer');
+            layerEl.innerHTML = "";
+
+            if (mode === "suria") {
+                titleEl.textContent = "AR Alam Suria (Simulasi)";
+                instructEl.textContent = "Sistem Suria dikesan! Sentuh/klik pada planet untuk menganalisis maklumat.";
+                
+                let html = `<div class="ar-planet-system">`;
+                html += `<div class="ar-sun" onclick="scanArObject('matahari')"></div>`;
+                
+                // Orbit 1: Utarid
+                html += `
+                    <div class="ar-orbit" style="width: 120px; height: 120px; animation-duration: 5s;">
+                        <div class="ar-planet" style="width: 10px; height: 10px; background:#e07a5f; top:0; left:50%; margin-left:-5px;" onclick="scanArObject('utarid')"></div>
+                    </div>`;
+                
+                // Orbit 2: Zuhrah
+                html += `
+                    <div class="ar-orbit" style="width: 180px; height: 180px; animation-duration: 8s;">
+                        <div class="ar-planet" style="width: 16px; height: 16px; background:#f2cc8f; top:0; left:50%; margin-left:-8px;" onclick="scanArObject('zuhrah')"></div>
+                    </div>`;
+
+                // Orbit 3: Bumi
+                html += `
+                    <div class="ar-orbit" style="width: 250px; height: 250px; animation-duration: 12s;">
+                        <div class="ar-planet" style="width: 18px; height: 18px; background:#3d5a80; top:0; left:50%; margin-left:-9px;" onclick="scanArObject('bumi')">
+                            <div style="position:absolute; width:5px; height:5px; background:#fff; border-radius:50%; right:-8px; top:-4px;"></div>
+                        </div>
+                    </div>`;
+
+                // Orbit 4: Marikh
+                html += `
+                    <div class="ar-orbit" style="width: 310px; height: 310px; animation-duration: 16s;">
+                        <div class="ar-planet" style="width: 14px; height: 14px; background:#e63946; top:0; left:50%; margin-left:-7px;" onclick="scanArObject('marikh')"></div>
+                    </div>`;
+
+                html += `</div>`;
+                layerEl.innerHTML = html;
+
+            } else if (mode === "pengangkutan") {
+                titleEl.textContent = "AR Pengangkutan Awam";
+                instructEl.textContent = "Pengangkutan dikesan secara AR! Klik ikon pengangkutan untuk menganalisis.";
+                
+                let html = `
+                    <div class="ar-trans-container">
+                        <div class="trans-card" onclick="scanArObject('mrt')">
+                            <i class="fa-solid fa-train-subway"></i>
+                            <h4>MRT Elektrik</h4>
+                        </div>
+                        <div class="trans-card" onclick="scanArObject('bas')">
+                            <i class="fa-solid fa-bus-simple"></i>
+                            <h4>Bas Awam</h4>
+                        </div>
+                        <div class="trans-card" onclick="scanArObject('feri')">
+                            <i class="fa-solid fa-ship"></i>
+                            <h4>Feri Laut</h4>
+                        </div>
+                    </div>
+                `;
+                layerEl.innerHTML = html;
+            }
+        }
+
+        async function toggleArCamera() {
+            const video = document.getElementById('ar-video');
+            const btnText = document.getElementById('camera-btn-text');
+
+            if (arStream) {
+                stopArCamera();
+            } else {
+                try {
+                    arStream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: "environment" },
+                        audio: false
+                    });
+                    video.srcObject = arStream;
+                    video.style.opacity = "0.8"; 
+                    btnText.textContent = "Tutup Kamera";
+                    playTone(600, 'sine', 0.2);
+                } catch (e) {
+                    playTone(300, 'sawtooth', 0.3);
+                    showNotification("Kamera fizikal tidak ditemui. Simulasi grafik AR diaktifkan secara automatik!", "fa-circle-info");
+                }
+            }
+        }
+
+        function stopArCamera() {
+            const video = document.getElementById('ar-video');
+            const btnText = document.getElementById('camera-btn-text');
+            if (arStream) {
+                arStream.getTracks().forEach(track => track.stop());
+                arStream = null;
+            }
+            video.srcObject = null;
+            video.style.opacity = "0.35"; 
+            btnText.textContent = "Mula Kamera";
+        }
+
+        function scanArObject(objectId) {
+            playTone(880, 'sine', 0.15);
+            const infoBox = document.getElementById('ar-info-box');
+            const titleEl = document.getElementById('ar-info-title');
+            const descEl = document.getElementById('ar-info-desc');
+
+            let data = (activeArMode === "suria") ? planetData[objectId] : transportationData[objectId];
+
+            if (data) {
+                titleEl.textContent = `🔍 Imbasan: ${data.n}`;
+                descEl.innerHTML = `
+                    <div class="scan-animation">
+                        <i class="${activeArMode === 'suria' ? 'fa-solid fa-globe' : 'fa-solid fa-shuttle-space'}"></i>
+                    </div>
+                    <strong>Fakta Pintar:</strong><br>${data.d}
+                `;
+                infoBox.style.display = "block";
+            }
+        }
+
+        function hideArInfo() {
+            document.getElementById('ar-info-box').style.display = "none";
+        }
+
+
+        // --- 8. CERTIFICATE CANVAS DRAWING & EXPORT LOGIC ---
+        function generateAndDisplayCertificate() {
+            const canvas = document.getElementById('cert-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Draw elegant background colors
+            ctx.fillStyle = "#fdfcf7"; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Navy Outer Border
+            ctx.strokeStyle = "#1a2a5c";
+            ctx.lineWidth = 14;
+            ctx.strokeRect(7, 7, canvas.width - 14, canvas.height - 14);
+
+            // Gold Inner Thin Border
+            ctx.strokeStyle = "#cca43b";
+            ctx.lineWidth = 4;
+            ctx.strokeRect(22, 22, canvas.width - 44, canvas.height - 44);
+
+            // Double line fine border
+            ctx.strokeStyle = "#cca43b";
+            ctx.lineWidth = 1;
+            ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+
+            // Watermark in middle
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.rotate(-Math.PI / 6);
+            ctx.fillStyle = "rgba(26, 42, 92, 0.02)";
+            ctx.font = "bold 130px 'Fredoka One'";
+            ctx.textAlign = "center";
+            ctx.fillText("AZ DIGITAL", 0, 0);
+            ctx.restore();
+
+            // Decorative Corner Badges
+            drawCornerOrnament(ctx, 35, 35);
+            drawCornerOrnament(ctx, canvas.width - 35, 35);
+            drawCornerOrnament(ctx, 35, canvas.height - 35);
+            drawCornerOrnament(ctx, canvas.width - 35, canvas.height - 35);
+
+            // Header Typography
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#1a2a5c";
+            ctx.font = "bold 34px 'Fredoka One'";
+            ctx.fillText("SIJIL PENGHARGAAN", canvas.width / 2, 85);
+
+            // Subtitle
+            ctx.fillStyle = "#cca43b";
+            ctx.font = "bold 15px 'Quicksand'";
+            ctx.fillText("ANUGERAH KEMBARA ILMU EDUTAINMENT AZ DIGITAL", canvas.width / 2, 115);
+
+            // Body texts
+            ctx.fillStyle = "#444444";
+            ctx.font = "italic 16px 'Quicksand'";
+            ctx.fillText("Dengan sukacitanya diperakui bahawa", canvas.width / 2, 165);
+
+            // Student Name (Large Bold and Red/Blue Accent)
+            ctx.fillStyle = "#ff3b93"; 
+            ctx.font = "bold 32px 'Fredoka One'";
+            ctx.fillText(currentUsername, canvas.width / 2, 215);
+
+            // Underline for name
+            ctx.strokeStyle = "#dddddd";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(150, 230);
+            ctx.lineTo(650, 230);
+            ctx.stroke();
+
+            // Achievement Desc
+            ctx.fillStyle = "#333333";
+            ctx.font = "16px 'Quicksand'";
+            ctx.fillText("telah berjaya menyelesaikan cabaran permainan pendidikan bagi subjek:", canvas.width / 2, 270);
+
+            // Subject Title & Level
+            ctx.fillStyle = "#1a2a5c";
+            ctx.font = "bold 24px 'Fredoka One'";
+            const gameTitle = `${subTitles[currentSubject].toUpperCase()} - LEVEL ${currentLevel}`;
+            ctx.fillText(gameTitle, canvas.width / 2, 310);
+
+            // LEVEL ACHIEVEMENT SPECIFICATION
+            ctx.fillStyle = "#cca43b";
+            ctx.font = "bold 18px 'Fredoka One'";
+            let awardNote = "PENCAPAIAN SEMPURNA: 10/10 SOALAN BETUL";
+            ctx.fillText(awardNote, canvas.width / 2, 345);
+
+            // Small description
+            ctx.fillStyle = "#666666";
+            ctx.font = "14px 'Quicksand'";
+            ctx.fillText("Menunjukkan kesungguhan, kebijaksanaan tinggi dan semangat pantang menyerah.", canvas.width / 2, 380);
+
+            // --- SIGNATURE & BADGE SECTIONS ---
+            
+            // Left Sign (Owner/Organizer AZ Digital)
+            ctx.strokeStyle = "#888888";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(80, 465);
+            ctx.lineTo(260, 465);
+            ctx.stroke();
+
+            ctx.fillStyle = "#333333";
+            ctx.font = "italic bold 16px 'Fredoka One'";
+            ctx.fillText("AZ Digital Team", 170, 455);
+            ctx.fillStyle = "#777777";
+            ctx.font = "12px 'Quicksand'";
+            ctx.fillText("Penganjur Rasmi AZ Digital", 170, 485);
+
+            // Gold Seal Badge Graphic (Middle Bottom)
+            drawCertificateSeal(ctx, canvas.width / 2, 455);
+
+            // Right Sign (Verified Stamp)
+            ctx.strokeStyle = "#888888";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(540, 465);
+            ctx.lineTo(720, 465);
+            ctx.stroke();
+
+            ctx.fillStyle = "#1a2a5c";
+            ctx.font = "bold 15px 'Courier New'";
+            ctx.fillText("DISAHKAN", 630, 455);
+            ctx.fillStyle = "#777777";
+            ctx.font = "12px 'Quicksand'";
+            ctx.fillText("Sistem Edutainment Pintar", 630, 485);
+
+            // Set up download event directly from the canvas state
+            const downloadBtn = document.getElementById('btn-download-cert');
+            downloadBtn.onclick = function() {
+                try {
+                    const link = document.createElement('a');
+                    link.download = `Sijil_${currentUsername.replace(/\s+/g, '_')}_Level_${currentLevel}.png`;
+                    link.href = canvas.toDataURL("image/png");
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    showNotification("Sijil berjaya dimuat turun! Sila semak folder Download peranti anda.", "fa-circle-check");
+                } catch (e) {
+                    showNotification("Muat turun gagal. Sila cuba kaedah tangkapan skrin (screenshot) jika terdapat sekatan pelayar.", "fa-triangle-exclamation");
+                }
+            };
+
+            showScreen('screen-certificate');
+            playSoundVictory();
+        }
+
+        function drawCornerOrnament(ctx, x, y) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = "#cca43b";
+            ctx.beginPath();
+            ctx.arc(0, 0, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawCertificateSeal(ctx, cx, cy) {
+            ctx.save();
+            ctx.translate(cx, cy);
+
+            ctx.fillStyle = "#d81b70";
+            ctx.beginPath();
+            ctx.moveTo(-20, 0);
+            ctx.lineTo(-35, 55);
+            ctx.lineTo(-15, 45);
+            ctx.lineTo(0, 55);
+            ctx.lineTo(-5, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(5, 0);
+            ctx.lineTo(0, 55);
+            ctx.lineTo(15, 45);
+            ctx.lineTo(35, 55);
+            ctx.lineTo(20, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillStyle = "#cca43b";
+            for (let i = 0; i < 30; i++) {
+                let angle = (i / 30) * Math.PI * 2;
+                let sx = Math.cos(angle) * 32;
+                let sy = Math.sin(angle) * 32;
+                ctx.beginPath();
+                ctx.arc(sx, sy, 7, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.fillStyle = "#ffb703";
+            ctx.beginPath();
+            ctx.arc(0, 0, 28, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = "#cca43b";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, 22, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = "#1a2a5c";
+            ctx.font = "bold 8px 'Fredoka One'";
+            ctx.textAlign = "center";
+            ctx.fillText("AZ DIGITAL", 0, -2);
+            ctx.fillText("LULUS", 0, 8);
+
+            ctx.restore();
+        }
+    </script>
+</body>
+</html>
